@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Multi Calculator</title>
+</head>
+<body>
+
+  <h2 style="color: blue;">Rectangle Calculator</h2>
+  <label style="font-size: larger;">Length:</label>
+  <input type="number" id="length"><br>
+  <label style="font-size: larger;">Width:</label>
+  <input type="number" id="width"><br>
+  <button style="background-color:lightskyblue;" onclick="calcRectangle()">Calculate</button>
+  <p id="rectResult"></p>
+
+
+  <h2 style="color: blueviolet;">Average Calculator</h2>
+  <label style="font-size: larger;">Number 1:</label>
+  <input type="number" id="avg1"><br>
+  <label style="font-size: larger;">Number 2:</label>
+  <input type="number" id="avg2"><br>
+  <button style="background-color: lightpink;" onclick="calcAverage()">Calculate</button>
+  <p id="avgResult"></p>
+
+ 
+  <h2 style="color: darkgoldenrod;">BMI Calculator</h2>
+  <label style="font-size: larger;">Weight (kg):</label>
+  <input type="number" id="weight"><br>
+  <label style="font-size: larger;">Height (m):</label>
+  <input type="number" id="height"><br>
+  <button style="background-color: yellowgreen;" onclick="calcBMI()">Calculate</button>
+  <p id="bmiResult"></p>
+
+  <h2 style="color: red;">Total Minutes Calculator</h2>
+  <label style="font-size: larger;">Hours:</label>
+  <input type="number" id="hours"><br>
+  <label style="font-size: larger;">Minutes:</label>
+  <input type="number" id="minutes"><br>
+  <button style="background-color: lightcoral;" onclick="calcMinutes()">Calculate</button>
+  <p id="timeResult"></p>
+
+  
+  <h2 style="color: greenyellow;">Find Max Value</h2>
+  <label style="font-size: larger;">Number 1:</label>
+  <input type="number" id="max1"><br>
+  <label style="font-size: larger;">Number 2:</label>
+  <input type="number" id="max2"><br>
+  <button style="background-color: lightgreen;" onclick="calcMax()">Find Max</button>
+  <p id="maxResult"></p>
+
+   <h2>Area Calculator</h2>
+  <label>Input 1:</label>
+  <input type="number" id="input1"><br>
+  <label>Input 2:</label>
+  <input type="number" id="input2"><br>
+  <button onclick="calcArea()">Calculate Area</button>
+  <p id="areaResult"></p>
+
+<script>
+  function calcRectangle() {
+    let l = parseFloat(document.getElementById("length").value);
+    let w = parseFloat(document.getElementById("width").value);
+    if (isNaN(l) || isNaN(w)) {
+      document.getElementById("rectResult").innerText = "Enter valid numbers!";
+      return;
+    }
+    let area = l * w;
+    let perimeter = 2 * (l + w);
+    document.getElementById("rectResult").innerText = "Area = " + area + ", Perimeter = " + perimeter;
+  }
+
+  function calcAverage() {
+    let n1 = parseFloat(document.getElementById("avg1").value);
+    let n2 = parseFloat(document.getElementById("avg2").value);
+    if (isNaN(n1) || isNaN(n2)) {
+      document.getElementById("avgResult").innerText = "Enter valid numbers!";
+      return;
+    }
+    let avg = (n1 + n2) / 2;
+    document.getElementById("avgResult").innerText = "Average = " + avg;
+  }
+
+  function calcBMI() {
+    let weight = parseFloat(document.getElementById("weight").value);
+    let height = parseFloat(document.getElementById("height").value);
+    if (isNaN(weight) || isNaN(height) || height <= 0) {
+      document.getElementById("bmiResult").innerText = "Enter valid weight & height!";
+      return;
+    }
+    let bmi = weight / (height * height);
+    document.getElementById("bmiResult").innerText = "BMI = " + bmi.toFixed(2);
+  }
+
+  function calcMinutes() {
+    let h = parseFloat(document.getElementById("hours").value);
+    let m = parseFloat(document.getElementById("minutes").value);
+    if (isNaN(h) || isNaN(m)) {
+      document.getElementById("timeResult").innerText = "Enter valid time!";
+      return;
+    }
+    let total = h * 60 + m;
+    document.getElementById("timeResult").innerText = "Total Minutes = " + total;
+  }
+
+  function calcMax() {
+    let n1 = parseFloat(document.getElementById("max1").value);
+    let n2 = parseFloat(document.getElementById("max2").value);
+    if (isNaN(n1) || isNaN(n2)) {
+      document.getElementById("maxResult").innerText = "Enter valid numbers!";
+      return;
+    }
+    let max = Math.max(n1, n2);
+    document.getElementById("maxResult").innerText = "Max Value = " + max;
+  }
+
+  function calcArea() {
+    let a = parseFloat(document.getElementById("input1").value);
+    let b = parseFloat(document.getElementById("input2").value);
+    if (isNaN(a) || isNaN(b)) {
+      document.getElementById("areaResult").innerText = "Please enter valid numbers!";
+      return;
+    }
+    let area = a * b;
+    document.getElementById("areaResult").innerText = "Area = " + area;
+  }
+</script>
+
+</body>
+</html>
